@@ -4,7 +4,7 @@ Matemáticas Discretas I - Universidad Nacional de Colombia
 
 ## Integrantes
 
-- [Tu nombre completo aquí]
+- CARLOS DANIEL ALBARRACIN CRUZ
 
 ## Descripción
 
