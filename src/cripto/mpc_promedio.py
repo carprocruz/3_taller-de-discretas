@@ -33,6 +33,9 @@ def simular_mpc(notas, modulo=MODULO):
     Cada nota se reparte entre 3 servidores. Cada servidor solo
     acumula su parte de todas las notas, nunca ve la lista completa.
     """
+    if any(n < 0 or n > 50 for n in notas):
+        raise ValueError("Las notas deben estar entre 0 y 50")
+
     servidor_1 = 0
     servidor_2 = 0
     servidor_3 = 0

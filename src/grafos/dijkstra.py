@@ -34,6 +34,10 @@ def dijkstra(grafo, origen, destino):
     Devuelve (distancia_total, ruta) usando un heap como cola de
     prioridad. Si el destino no es alcanzable devuelve (None, None).
     """
+    if origen not in grafo or destino not in grafo:
+        print(f"Error: '{origen}' o '{destino}' no existen en el grafo")
+        return None, None
+
     distancias = {v: float("inf") for v in grafo}
     distancias[origen] = 0
     padres = {v: None for v in grafo}
