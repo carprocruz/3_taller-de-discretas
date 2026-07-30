@@ -20,12 +20,24 @@ negativo. La fuerza bruta funciona porque el espacio de llaves es
 diminuto: solo hay 26 desplazamientos posibles, así que probarlos todos
 no cuesta nada computacionalmente.
 
-**Cómo se ejecuta.** `python3 cesar.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python cesar.py` desde `src/cripto/`.
 
 **Pruebas.** Cuatro pruebas con pytest: el ejemplo del pdf (HOLA UNAL,
 k=3), que cifrar+descifrar con distintos k regresa el texto original, que
 los signos/números no se tocan, y que la fuerza bruta sí encuentra el k
 correcto entre las 26 opciones.
+
+**Salida del programa:**
+```
+Mensaje original : NOS VEMOS EN LA 26 A LAS 3PM
+Cifrado (k=7)   : UVZ CLTVZ LU SH 26 H SHZ 3WT
+Descifrado        : NOS VEMOS EN LA 26 A LAS 3PM
+
+Simulando un mensaje interceptado sin conocer k:
+  ...
+  k=11 -> REUNION EN EDIFICIO 453 A LAS 6
+  ...
+```
 
 **Limitaciones.** Solo maneja el alfabeto latino sin la Ñ, como pedía el
 enunciado. No detecta automáticamente cuál de las 26 opciones es la
@@ -46,11 +58,25 @@ operación hace falta un exponente d tal que e·d ≡ 1 (mod φ(n)). Ese
 inverso se calcula con el algoritmo de Euclides extendido, que en vez de
 solo dar el mcd también da los coeficientes de Bézout.
 
-**Cómo se ejecuta.** `python3 rsa_juguete.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python rsa_juguete.py` desde `src/cripto/`.
 
 **Pruebas.** El caso obligatorio del enunciado (p=61, q=53, e=17), un
 segundo caso con primos distintos para no repetir el mismo ejemplo del
 pdf, y una prueba de que un `e` no coprimo con φ(n) lanza un error.
+
+**Salida del programa:**
+```
+Caso obligatorio del taller (p=61, q=53, e=17, M=65):
+  n=3233, phi(n)=3120, d=2753
+  M=65 -> C=2790 -> descifrado=65
+
+Segundo caso con primos distintos:
+  p=13, q=17, e=7 -> n=221, d=55
+  M=42 -> C=185 -> descifrado=42
+
+Probando un e invalido (e=4, no es coprimo con phi):
+  Error esperado: e=4 no es valido: gcd(e, phi(n)) debe ser 1
+```
 
 **Limitaciones.** Los primos son pequeñísimos comparados con RSA real (que
 usa primos de cientos de dígitos), así que esto se puede romper solo
@@ -72,12 +98,23 @@ misma nota, se recupera exactamente x módulo M. Como la suma es lineal,
 sumar las partes que le tocan a cada servidor y después sumar los tres
 totales da la suma real de todas las notas.
 
-**Cómo se ejecuta.** `python3 mpc_promedio.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python mpc_promedio.py` desde `src/cripto/`.
 
 **Pruebas.** El ejemplo del enunciado ([40, 35, 50, 25] → suma 150,
 promedio 37.5), que repartir y volver a sumar una nota da la nota
 original, que funciona con listas de distintos tamaños, y una prueba
 simple de que las partes individuales no coinciden con la nota real.
+
+**Salida del programa:**
+```
+Notas reales (solo para verificar, en la vida real nadie las junta): [40, 35, 50, 25]
+Lo que ve cada servidor (no significa nada por si solo): (732295, 249443, 18415)
+Suma reconstruida: 150
+Promedio: 37.5
+
+Otro grupo, ahora con 6 notas:
+Suma: 173, Promedio: 28.83
+```
 
 **Limitaciones.** Es una simulación en un solo programa, en la vida real
 los tres servidores estarían en máquinas distintas y nunca verían las
@@ -100,12 +137,19 @@ tendría que pasar por aristas adicionales, y sumar pesos positivos solo
 puede aumentar la distancia, nunca bajarla. Por eso el algoritmo puede
 "cerrar" un vértice apenas lo saca del heap.
 
-**Cómo se ejecuta.** `python3 dijkstra.py` desde `src/grafos/`.
+**Cómo se ejecuta.** `python dijkstra.py` desde `src/grafos/`.
 
 **Pruebas.** Que el grafo cumple el tamaño mínimo pedido (8 vértices, 12
 aristas), que la distancia de un vértice a sí mismo es 0, que una ruta
 directa coincide con el peso de esa arista, y que una ruta sin conexión
 directa efectivamente pasa por vértices intermedios.
+
+**Salida del programa:**
+```
+Porteria26 -> Coliseo: 17 min, ruta: Porteria26 -> Biblioteca -> IngSistemas -> Coliseo
+Porteria45 -> Odontologia: 18 min, ruta: Porteria45 -> FacDerecho -> FacCiencias -> Odontologia
+Ancizar -> Residencias: 14 min, ruta: Ancizar -> FacCiencias -> FacDerecho -> Residencias
+```
 
 **Limitaciones.** Solo funciona con pesos no negativos (si hubiera pesos
 negativos, Dijkstra puede dar resultados incorrectos, ahí tocaría usar
@@ -125,7 +169,7 @@ distancia contra distancia para cada par origen-destino. Si en el grafo
 reducido ya no existe camino, Dijkstra devuelve infinito, y eso se
 traduce como "desconectado" en la tabla de salida.
 
-**Cómo se ejecuta.** `python3 cierre_estacion.py` desde `src/grafos/`
+**Cómo se ejecuta.** `python cierre_estacion.py` desde `src/grafos/`
 (reutiliza el grafo y el Dijkstra del punto 4, por eso hace `from
 dijkstra import ...`).
 
@@ -134,6 +178,18 @@ adyacencia de los demás, que el grafo original no se modifica al hacer la
 copia, que se pueden comparar al menos cinco pares como pide el
 enunciado, y que los estados que devuelve son siempre uno de los tres
 válidos.
+
+**Salida del programa:**
+```
+Simulando el cierre de: Biblioteca
+
+origen      destino     antes   despues   dif   estado
+Porteria26  Coliseo     17      21        4     AUMENTO
+Porteria45  Odontologia 18      18        0     SIN CAMBIO
+Ancizar     FacDerecho  11      11        0     SIN CAMBIO
+IngSistemas Residencias 13      13        0     SIN CAMBIO
+Porteria26  Odontologia 11      16        5     AUMENTO
+```
 
 **Limitaciones.** Cerré la Biblioteca en el ejemplo porque es el vértice
 con más conexiones, pero en este grafo en particular ningún par queda
@@ -155,11 +211,22 @@ el color más pequeño que ninguno de sus vecinos ya tenga. Eso siempre da
 una asignación válida (nunca dos vecinos con el mismo color), aunque no
 necesariamente con el mínimo número de colores posible.
 
-**Cómo se ejecuta.** `python3 coloreo.py` desde `src/grafos/`.
+**Cómo se ejecuta.** `python coloreo.py` desde `src/grafos/`.
 
 **Pruebas.** Que el grafo tiene al menos 10 vértices, que el coloreo
 resultante es válido (ningún vecino comparte color), que todos los
 cursos quedan coloreados, y que agrupar por color no pierde ningún curso.
+
+**Salida del programa:**
+```
+Numero de franjas horarias (colores) usadas: 3
+
+Franja 0: MatematicasDiscretas, EstructurasDatos, FisicaMecanica, Ingles1
+Franja 1: Programacion, AlgebraLineal, CatedraInstitucional, Circuitos
+Franja 2: CalculoDiferencial, Probabilidad
+
+Verificacion: no hay dos cursos con estudiantes en comun en la misma franja.
+```
 
 **Limitaciones.** El algoritmo voraz depende del orden en que se recorren
 los vértices, así que con otro orden podría dar más o menos colores. No
@@ -180,11 +247,26 @@ operación equivalente en Python: `and`, `or`, `not` y `!=` (para XOR entre
 booleanos). Una tabla de verdad es justo la especificación completa de lo
 que haría un circuito armado con esas compuertas.
 
-**Cómo se ejecuta.** `python3 tablas_verdad.py` desde `src/boole/`.
+**Cómo se ejecuta.** `python tablas_verdad.py` desde `src/boole/`.
 
 **Pruebas.** Que cada tabla tiene 2^3 = 8 filas, dos pruebas puntuales
 sobre valores concretos de dos expresiones distintas, y una prueba de la
 función `evaluar_en_punto`.
+
+**Salida del programa:**
+```
+Expresion: (A and B) or (not C)
+A | B | C | resultado
+---------------------
+0 | 0 | 0 |    1
+0 | 0 | 1 |    0
+0 | 1 | 0 |    1
+0 | 1 | 1 |    0
+1 | 0 | 0 |    1
+1 | 0 | 1 |    0
+1 | 1 | 0 |    1
+1 | 1 | 1 |    1
+```
 
 **Limitaciones.** Las expresiones están escritas a mano como funciones
 lambda, no hay un parser que lea una expresión en texto libre y la
@@ -208,12 +290,23 @@ arma la expresión final. Al final se verifica generando la tabla de
 verdad completa de la expresión simplificada y comparándola contra la
 función original mintermino por mintermino.
 
-**Cómo se ejecuta.** `python3 simplificacion.py` desde `src/boole/`.
+**Cómo se ejecuta.** `python simplificacion.py` desde `src/boole/`.
 
 **Pruebas.** El caso sugerido del enunciado (minterminos {1,3,5,7} en 3
 variables, que efectivamente se simplifica a `C`), que la expresión
 simplificada coincide con la tabla de verdad original, y un caso extra
 con 4 variables.
+
+**Salida del programa:**
+```
+Minterminos: [1, 3, 5, 7] (3 variables: ['A', 'B', 'C'])
+Expresion simplificada: C
+Coincide con la tabla de verdad original: True
+
+Segundo caso, con 4 variables, minterminos {0, 2, 8, 10}:
+Expresion simplificada: not B and not D
+Coincide con la tabla de verdad original: True
+```
 
 **Limitaciones.** La selección de implicantes primos es voraz, no
 garantiza la cantidad mínima absoluta de términos en todos los casos (el
@@ -236,7 +329,7 @@ máxima porque no hay forma de predecir el siguiente símbolo mejor que al
 azar. Por eso el mensaje repetitivo (casi puras "A") da una entropía
 mucho más baja que un párrafo con letras variadas.
 
-**Cómo se ejecuta.** `python3 shannon.py` desde `src/boole/` (usa
+**Cómo se ejecuta.** `python shannon.py` desde `src/boole/` (usa
 `huffman.py` de la misma carpeta para la extensión opcional).
 
 **Pruebas.** Que un texto de un solo símbolo tiene entropía 0, que el
@@ -245,6 +338,19 @@ siempre suman 1, que dos símbolos equiprobables dan entropía exactamente
 1, y que la longitud promedio del código de Huffman nunca queda por
 debajo de la entropía (es el teorema de codificación sin ruido de
 Shannon).
+
+**Salida del programa:**
+```
+mensaje repetitivo: 'AAAAAAAAAABAAAAAAAAAA'
+  entropia = 0.2762 bits/simbolo
+mensaje variado: 'el examen de matematicas discretas fue dificil pero justo'
+  entropia = 3.8770 bits/simbolo
+Mayor entropia: mensaje variado
+
+--- Extension: codigo de Huffman ---
+Entropia del texto variado: 3.8770 bits/simbolo
+Longitud promedio del codigo de Huffman: 3.9123 bits/simbolo
+```
 
 **Limitaciones.** La entropía se calcula tratando cada símbolo como
 independiente del anterior (entropía de orden 0), no tiene en cuenta que
@@ -268,11 +374,27 @@ dos veces seguidas regresa al estado original (H es su propia inversa).
 La medición se simula generando un número aleatorio y comparándolo contra
 la probabilidad teórica de medir 0.
 
-**Cómo se ejecuta.** `python3 qubit_sim.py` desde `src/cuantica/`.
+**Cómo se ejecuta.** `python qubit_sim.py` desde `src/cuantica/`.
 
 **Pruebas.** Los tres casos obligatorios del enunciado (X|0⟩=|1⟩, H|0⟩ da
 ~50%/50%, HH|0⟩=|0⟩) y una prueba de que las frecuencias simuladas en
 2000 mediciones quedan razonablemente cerca de la probabilidad teórica.
+
+**Salida del programa:**
+```
+Caso 1: X|0> deberia dar |1>
+  Estado resultante: [0.000+0.000j, 1.000+0.000j]
+  Probabilidades: P(0)=0.000, P(1)=1.000
+
+Caso 2: H|0> deberia dar cerca de 50%/50%
+  Estado resultante: [0.707+0.000j, 0.707+0.000j]
+  Probabilidades teoricas: P(0)=0.500, P(1)=0.500
+  Frecuencias observadas en 1000 mediciones: {'0': 0.515, '1': 0.485}
+
+Caso 3: H(H|0>) deberia devolver |0>
+  Estado resultante: [1.000+0.000j, 0.000+0.000j]
+  Probabilidades: P(0)=1.000000, P(1)=0.000000
+```
 
 **Limitaciones.** Solo simula un único qubit, no hay entrelazamiento ni
 varios qubits interactuando (eso necesitaría vectores de tamaño 2ⁿ y
@@ -280,3 +402,12 @@ matrices más grandes). Además, al ser una simulación clásica con números
 de punto flotante, para muchos qubits esto se vuelve exponencialmente
 caro, que es justo una de las razones por las que interesa construir
 computadores cuánticos reales.
+
+---
+
+## Uso de herramientas de asistencia
+
+Usé ChatGPT y Claude para resolver dudas puntuales de sintaxis en Python
+(por ejemplo, cómo funciona `heapq` o la sintaxis de `random.randrange`),
+y para revisar la redacción de este documento. La lógica matemática, la
+implementación de los algoritmos y las pruebas están hechas por mí.

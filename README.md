@@ -36,7 +36,7 @@ implementado desde cero, sin librerías que resuelvan el problema por uno.
 1. Clonar el repositorio.
 2. Crear un entorno virtual (opcional pero recomendado):
    ```
-   python3 -m venv venv
+   python -m venv venv
    source venv/bin/activate
    ```
 3. Instalar dependencias:
@@ -47,16 +47,16 @@ implementado desde cero, sin librerías que resuelvan el problema por uno.
    donde está el archivo (porque algunos puntos importan a otros del mismo
    bloque, como el punto 5 que reutiliza el grafo del punto 4):
    ```
-   cd src/cripto && python3 cesar.py
-   cd src/grafos && python3 dijkstra.py
-   cd src/boole && python3 tablas_verdad.py
-   cd src/cuantica && python3 qubit_sim.py
+   cd src/cripto && python cesar.py
+   cd src/grafos && python dijkstra.py
+   cd src/boole && python tablas_verdad.py
+   cd src/cuantica && python qubit_sim.py
    ```
    Cada script imprime en consola los casos de prueba obligatorios del
    enunciado más algún caso adicional propio.
 5. Para correr todas las pruebas de una vez:
    ```
-   python3 -m pytest tests/ -v
+   python -m pytest tests/ -v
    ```
 
 ## Estructura del repositorio
