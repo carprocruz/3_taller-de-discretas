@@ -76,12 +76,24 @@ def dijkstra(grafo, origen, destino):
 
 
 if __name__ == "__main__":
-    pruebas = [
-        ("Porteria26", "Coliseo"),
-        ("Porteria45", "Odontologia"),
-        ("Ancizar", "Residencias"),
-    ]
+    import sys
 
-    for origen, destino in pruebas:
+    if "--ejemplo" in sys.argv:
+        pruebas = [
+            ("Porteria26", "Coliseo"),
+            ("Porteria45", "Odontologia"),
+            ("Ancizar", "Residencias"),
+        ]
+        for origen, destino in pruebas:
+            distancia, ruta = dijkstra(CAMPUS, origen, destino)
+            print(f"{origen} -> {destino}: {distancia} min, ruta: {' -> '.join(ruta)}")
+    else:
+        print("Lugares disponibles:", ", ".join(CAMPUS.keys()))
+        origen = input("Origen: ")
+        destino = input("Destino: ")
         distancia, ruta = dijkstra(CAMPUS, origen, destino)
-        print(f"{origen} -> {destino}: {distancia} min, ruta: {' -> '.join(ruta)}")
+        if distancia is None:
+            print("No hay ruta disponible")
+        else:
+            print(f"Distancia: {distancia} min")
+            print(f"Ruta: {' -> '.join(ruta)}")

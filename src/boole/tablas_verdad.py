@@ -48,10 +48,20 @@ def evaluar_en_punto(funcion, **valores):
 
 
 if __name__ == "__main__":
-    for nombre_expr, funcion in EXPRESIONES.items():
-        nombres, filas = generar_tabla(funcion, num_variables=3)
-        imprimir_tabla(nombre_expr, nombres, filas)
+    import sys
 
-    print("\nEvaluando (A xor B) and C en un punto concreto: A=True, B=False, C=True")
-    resultado = evaluar_en_punto(EXPRESIONES["(A xor B) and C"], a=True, b=False, c=True)
-    print(f"Resultado: {resultado}")
+    if "--ejemplo" in sys.argv:
+        for nombre_expr, funcion in EXPRESIONES.items():
+            nombres, filas = generar_tabla(funcion, num_variables=3)
+            imprimir_tabla(nombre_expr, nombres, filas)
+        print("\nEvaluando (A xor B) and C en un punto concreto: A=True, B=False, C=True")
+        resultado = evaluar_en_punto(EXPRESIONES["(A xor B) and C"], a=True, b=False, c=True)
+        print(f"Resultado: {resultado}")
+    else:
+        print("Expresiones disponibles:")
+        for i, nombre in enumerate(EXPRESIONES.keys()):
+            print(f"  {i + 1}. {nombre}")
+        sel = int(input("Seleccione expresion (numero): ")) - 1
+        nombre = list(EXPRESIONES.keys())[sel]
+        nombres, filas = generar_tabla(EXPRESIONES[nombre], num_variables=3)
+        imprimir_tabla(nombre, nombres, filas)

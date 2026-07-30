@@ -117,21 +117,27 @@ def misma_tabla_de_verdad(minterminos_originales, expresion_simplificada, num_va
 
 
 if __name__ == "__main__":
-    minterminos = {1, 3, 5, 7}
-    num_variables = 3
+    import sys
 
-    expresion, variables = simplificar(minterminos, num_variables)
-    print(f"Minterminos: {sorted(minterminos)} (3 variables: {variables})")
-    print(f"Expresion simplificada: {expresion}")
-
-    coincide = misma_tabla_de_verdad(minterminos, expresion, num_variables, variables)
-    print(f"Coincide con la tabla de verdad original: {coincide}")
-    assert coincide
-
-    print("\nSegundo caso, con 4 variables, minterminos {0, 2, 8, 10}:")
-    minterminos_2 = {0, 2, 8, 10}
-    expresion_2, variables_2 = simplificar(minterminos_2, 4)
-    print(f"Expresion simplificada: {expresion_2}")
-    coincide_2 = misma_tabla_de_verdad(minterminos_2, expresion_2, 4, variables_2)
-    print(f"Coincide con la tabla de verdad original: {coincide_2}")
-    assert coincide_2
+    if "--ejemplo" in sys.argv:
+        minterminos = {1, 3, 5, 7}
+        expresion, variables = simplificar(minterminos, 3)
+        print(f"Minterminos: {sorted(minterminos)} (3 variables: {variables})")
+        print(f"Expresion simplificada: {expresion}")
+        coincide = misma_tabla_de_verdad(minterminos, expresion, 3, variables)
+        print(f"Coincide con la tabla de verdad original: {coincide}")
+        assert coincide
+        print("\nSegundo caso, con 4 variables, minterminos {0, 2, 8, 10}:")
+        minterminos_2 = {0, 2, 8, 10}
+        expresion_2, variables_2 = simplificar(minterminos_2, 4)
+        print(f"Expresion simplificada: {expresion_2}")
+        coincide_2 = misma_tabla_de_verdad(minterminos_2, expresion_2, 4, variables_2)
+        print(f"Coincide con la tabla de verdad original: {coincide_2}")
+        assert coincide_2
+    else:
+        mins = {int(x) for x in input("Minterminos separados por espacio: ").split()}
+        nv = int(input("Numero de variables: "))
+        expresion, variables = simplificar(mins, nv)
+        print(f"Expresion simplificada: {expresion}")
+        coincide = misma_tabla_de_verdad(mins, expresion, nv, variables)
+        print(f"Coincide con la tabla de verdad original: {coincide}")

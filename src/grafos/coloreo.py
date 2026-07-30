@@ -63,12 +63,16 @@ def agrupar_por_color(colores):
 
 
 if __name__ == "__main__":
-    colores = colorear_voraz(CURSOS)
-    grupos = agrupar_por_color(colores)
+    import sys
 
-    print(f"Numero de franjas horarias (colores) usadas: {len(grupos)}\n")
-    for franja, cursos in sorted(grupos.items()):
-        print(f"Franja {franja}: {', '.join(cursos)}")
-
-    assert verificar_coloreo(CURSOS, colores), "hay dos cursos vecinos con el mismo color"
-    print("\nVerificacion: no hay dos cursos con estudiantes en comun en la misma franja.")
+    if "--ejemplo" in sys.argv:
+        colores = colorear_voraz(CURSOS)
+        grupos = agrupar_por_color(colores)
+        print(f"Numero de franjas horarias (colores) usadas: {len(grupos)}\n")
+        for franja, cursos in sorted(grupos.items()):
+            print(f"Franja {franja}: {', '.join(cursos)}")
+        assert verificar_coloreo(CURSOS, colores)
+        print("\nVerificacion: coloreo valido.")
+    else:
+        print("Curso fijo (no se pueden agregar nuevos sin modificar el codigo)")
+        print("Ejecute con --ejemplo para ver los cursos predefinidos")

@@ -51,27 +51,37 @@ def descifrar(cifrado, d, n):
 
 
 if __name__ == "__main__":
-    print("Caso obligatorio del taller (p=61, q=53, e=17, M=65):")
-    llaves = generar_llaves(p=61, q=53, e=17)
-    print(f"  n={llaves['n']}, phi(n)={llaves['phi_n']}, d={llaves['d']}")
+    import sys
 
-    M = 65
-    C = cifrar(M, llaves["e"], llaves["n"])
-    M_recuperado = descifrar(C, llaves["d"], llaves["n"])
-    print(f"  M={M} -> C={C} -> descifrado={M_recuperado}")
-    assert M == M_recuperado
-
-    print("\nSegundo caso con primos distintos, para no repetir el ejemplo del pdf:")
-    llaves2 = generar_llaves(p=13, q=17, e=7)
-    codigo_estudiante = 42  # numero cualquiera menor que n=221
-    C2 = cifrar(codigo_estudiante, llaves2["e"], llaves2["n"])
-    M2 = descifrar(C2, llaves2["d"], llaves2["n"])
-    print(f"  p=13, q=17, e=7 -> n={llaves2['n']}, d={llaves2['d']}")
-    print(f"  M={codigo_estudiante} -> C={C2} -> descifrado={M2}")
-    assert codigo_estudiante == M2
-
-    print("\nProbando un e invalido a proposito (e=4, no es coprimo con phi):")
-    try:
-        generar_llaves(p=13, q=17, e=4)
-    except ValueError as err:
-        print(f"  Error esperado: {err}")
+    if "--ejemplo" in sys.argv:
+        print("Caso obligatorio del taller (p=61, q=53, e=17, M=65):")
+        llaves = generar_llaves(p=61, q=53, e=17)
+        print(f"  n={llaves['n']}, phi(n)={llaves['phi_n']}, d={llaves['d']}")
+        M = 65
+        C = cifrar(M, llaves["e"], llaves["n"])
+        M_recuperado = descifrar(C, llaves["d"], llaves["n"])
+        print(f"  M={M} -> C={C} -> descifrado={M_recuperado}")
+        assert M == M_recuperado
+        print("\nSegundo caso con primos distintos:")
+        llaves2 = generar_llaves(p=13, q=17, e=7)
+        codigo_estudiante = 42
+        C2 = cifrar(codigo_estudiante, llaves2["e"], llaves2["n"])
+        M2 = descifrar(C2, llaves2["d"], llaves2["n"])
+        print(f"  p=13, q=17, e=7 -> n={llaves2['n']}, d={llaves2['d']}")
+        print(f"  M={codigo_estudiante} -> C={C2} -> descifrado={M2}")
+        assert codigo_estudiante == M2
+        print("\nProbando un e invalido (e=4, no es coprimo con phi):")
+        try:
+            generar_llaves(p=13, q=17, e=4)
+        except ValueError as err:
+            print(f"  Error esperado: {err}")
+    else:
+        p = int(input("Primo p: "))
+        q = int(input("Primo q: "))
+        e = int(input("Exponente e: "))
+        llaves = generar_llaves(p, q, e)
+        print(f"n={llaves['n']}, d={llaves['d']}")
+        M = int(input("Mensaje M (numero): "))
+        C = cifrar(M, llaves["e"], llaves["n"])
+        print(f"Cifrado: {C}")
+        print(f"Descifrado: {descifrar(C, llaves['d'], llaves['n'])}")

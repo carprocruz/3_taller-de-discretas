@@ -52,29 +52,39 @@ def _formatear_estado(estado):
 
 
 if __name__ == "__main__":
-    print("Caso 1: X|0> deberia dar |1>")
-    estado = aplicar_compuerta(X, ESTADO_0)
-    print(f"  Estado resultante: {_formatear_estado(estado)}")
-    p0, p1 = probabilidades(estado)
-    print(f"  Probabilidades: P(0)={p0:.3f}, P(1)={p1:.3f}")
-    assert cmath.isclose(p1, 1.0, abs_tol=1e-9)
+    import sys
 
-    print("\nCaso 2: H|0> deberia dar cerca de 50%/50%")
-    estado = aplicar_compuerta(H, ESTADO_0)
-    p0, p1 = probabilidades(estado)
-    print(f"  Estado resultante: {_formatear_estado(estado)}")
-    print(f"  Probabilidades teoricas: P(0)={p0:.3f}, P(1)={p1:.3f}")
-
-    frecuencias = simular_mediciones(estado, num_mediciones=1000)
-    print(f"  Frecuencias observadas en 1000 mediciones: {frecuencias}")
-
-    print("\nCaso 3: H(H|0>) deberia devolver |0> (con errores numericos minimos)")
-    estado_hh = aplicar_compuerta(H, aplicar_compuerta(H, ESTADO_0))
-    print(f"  Estado resultante: {_formatear_estado(estado_hh)}")
-    p0_hh, p1_hh = probabilidades(estado_hh)
-    print(f"  Probabilidades: P(0)={p0_hh:.6f}, P(1)={p1_hh:.6f}")
-    assert cmath.isclose(p0_hh, 1.0, abs_tol=1e-9)
-
-    print("\nExtra: aplicando Z sobre H|0>, cambia el signo de la componente |1>")
-    estado_hz = aplicar_compuerta(Z, aplicar_compuerta(H, ESTADO_0))
-    print(f"  Estado resultante: {_formatear_estado(estado_hz)}")
+    if "--ejemplo" in sys.argv:
+        print("Caso 1: X|0> deberia dar |1>")
+        estado = aplicar_compuerta(X, ESTADO_0)
+        print(f"  Estado resultante: {_formatear_estado(estado)}")
+        p0, p1 = probabilidades(estado)
+        print(f"  Probabilidades: P(0)={p0:.3f}, P(1)={p1:.3f}")
+        assert cmath.isclose(p1, 1.0, abs_tol=1e-9)
+        print("\nCaso 2: H|0> deberia dar cerca de 50%/50%")
+        estado = aplicar_compuerta(H, ESTADO_0)
+        p0, p1 = probabilidades(estado)
+        print(f"  Estado resultante: {_formatear_estado(estado)}")
+        print(f"  Probabilidades teoricas: P(0)={p0:.3f}, P(1)={p1:.3f}")
+        frecuencias = simular_mediciones(estado, num_mediciones=1000)
+        print(f"  Frecuencias observadas en 1000 mediciones: {frecuencias}")
+        print("\nCaso 3: H(H|0>) deberia devolver |0>")
+        estado_hh = aplicar_compuerta(H, aplicar_compuerta(H, ESTADO_0))
+        print(f"  Estado resultante: {_formatear_estado(estado_hh)}")
+        p0_hh, p1_hh = probabilidades(estado_hh)
+        print(f"  Probabilidades: P(0)={p0_hh:.6f}, P(1)={p1_hh:.6f}")
+        assert cmath.isclose(p0_hh, 1.0, abs_tol=1e-9)
+        print("\nExtra: aplicando Z sobre H|0>")
+        estado_hz = aplicar_compuerta(Z, aplicar_compuerta(H, ESTADO_0))
+        print(f"  Estado resultante: {_formatear_estado(estado_hz)}")
+    else:
+        print("Compuertas: X, Z, H")
+        comp = input("Compuerta a aplicar: ").strip().upper()
+        compuertas = {"X": X, "Z": Z, "H": H}
+        if comp in compuertas:
+            estado = aplicar_compuerta(compuertas[comp], ESTADO_0)
+            print(f"Estado: {_formatear_estado(estado)}")
+            p0, p1 = probabilidades(estado)
+            print(f"P(0)={p0:.3f}, P(1)={p1:.3f}")
+        else:
+            print("Compuerta no valida")

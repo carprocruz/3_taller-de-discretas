@@ -58,15 +58,28 @@ def imprimir_tabla(filas):
 
 
 if __name__ == "__main__":
-    pares_a_probar = [
-        ("Porteria26", "Coliseo"),
-        ("Porteria45", "Odontologia"),
-        ("Ancizar", "FacDerecho"),
-        ("IngSistemas", "Residencias"),
-        ("Porteria26", "Odontologia"),
-    ]
+    import sys
 
-    vertice_cerrado = "Biblioteca"
-    print(f"Simulando el cierre de: {vertice_cerrado}\n")
-    filas = comparar_impacto(CAMPUS, pares_a_probar, vertice_cerrado)
-    imprimir_tabla(filas)
+    if "--ejemplo" in sys.argv:
+        pares_a_probar = [
+            ("Porteria26", "Coliseo"),
+            ("Porteria45", "Odontologia"),
+            ("Ancizar", "FacDerecho"),
+            ("IngSistemas", "Residencias"),
+            ("Porteria26", "Odontologia"),
+        ]
+        vertice_cerrado = "Biblioteca"
+        print(f"Simulando el cierre de: {vertice_cerrado}\n")
+        filas = comparar_impacto(CAMPUS, pares_a_probar, vertice_cerrado)
+        imprimir_tabla(filas)
+    else:
+        vertice = input("Vertice a cerrar: ")
+        print(f"Analizando impacto de cerrar: {vertice}")
+        todos = list(CAMPUS.keys())
+        pares = []
+        for i in range(len(todos)):
+            for j in range(i + 1, len(todos)):
+                if todos[i] != vertice and todos[j] != vertice:
+                    pares.append((todos[i], todos[j]))
+        filas = comparar_impacto(CAMPUS, pares[:5], vertice)
+        imprimir_tabla(filas)

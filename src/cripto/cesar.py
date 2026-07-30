@@ -50,17 +50,24 @@ def fuerza_bruta(texto_cifrado):
 
 
 if __name__ == "__main__":
-    mensaje = "NOS VEMOS EN LA 26 A LAS 3PM"
-    k = 7
+    import sys
 
-    cifrado = cifrar(mensaje, k)
-    print(f"Mensaje original : {mensaje}")
-    print(f"Cifrado (k={k})   : {cifrado}")
-    print(f"Descifrado        : {descifrar(cifrado, k)}")
-
-    print("\nSimulando un mensaje interceptado sin conocer k:")
-    interceptado = cifrar("REUNION EN EDIFICIO 453 A LAS 6", 11)
-    print(f"Texto interceptado: {interceptado}")
-    print("Probando los 26 desplazamientos posibles:\n")
-    for despl, posible in fuerza_bruta(interceptado).items():
-        print(f"  k={despl:2d} -> {posible}")
+    if "--ejemplo" in sys.argv:
+        mensaje = "NOS VEMOS EN LA 26 A LAS 3PM"
+        k = 7
+        cifrado = cifrar(mensaje, k)
+        print(f"Mensaje original : {mensaje}")
+        print(f"Cifrado (k={k})   : {cifrado}")
+        print(f"Descifrado        : {descifrar(cifrado, k)}")
+        print("\nSimulando un mensaje interceptado sin conocer k:")
+        interceptado = cifrar("REUNION EN EDIFICIO 453 A LAS 6", 11)
+        print(f"Texto interceptado: {interceptado}")
+        print("Probando los 26 desplazamientos posibles:\n")
+        for despl, posible in fuerza_bruta(interceptado).items():
+            print(f"  k={despl:2d} -> {posible}")
+    else:
+        texto = input("Texto a cifrar: ")
+        k = int(input("Desplazamiento k: "))
+        cifrado = cifrar(texto, k)
+        print(f"Cifrado: {cifrado}")
+        print(f"Descifrado: {descifrar(cifrado, k)}")

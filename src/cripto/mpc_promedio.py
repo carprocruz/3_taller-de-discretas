@@ -52,20 +52,22 @@ def simular_mpc(notas, modulo=MODULO):
 
 
 if __name__ == "__main__":
-    # notas de un grupo de estudio ficticio, entre 0 y 50
-    notas_grupo = [40, 35, 50, 25]
-    suma, promedio, partes_servidores = simular_mpc(notas_grupo)
+    import sys
 
-    print(f"Notas reales (solo para verificar, en la vida real nadie las junta): {notas_grupo}")
-    print(f"Lo que ve cada servidor (no significa nada por si solo): {partes_servidores}")
-    print(f"Suma reconstruida: {suma}")
-    print(f"Promedio: {promedio}")
-
-    assert suma == sum(notas_grupo)
-    assert promedio == sum(notas_grupo) / len(notas_grupo)
-
-    print("\nOtro grupo, ahora con 6 notas:")
-    notas_grupo_2 = [10, 48, 33, 27, 15, 40]
-    suma2, promedio2, _ = simular_mpc(notas_grupo_2)
-    print(f"Suma: {suma2}, Promedio: {promedio2:.2f}")
-    assert suma2 == sum(notas_grupo_2)
+    if "--ejemplo" in sys.argv:
+        notas_grupo = [40, 35, 50, 25]
+        suma, promedio, partes = simular_mpc(notas_grupo)
+        print(f"Notas: {notas_grupo}")
+        print(f"Partes por servidor: {partes}")
+        print(f"Suma: {suma}, Promedio: {promedio}")
+        assert suma == sum(notas_grupo)
+        print("\nOtro grupo (6 notas):")
+        notas2 = [10, 48, 33, 27, 15, 40]
+        suma2, promedio2, _ = simular_mpc(notas2)
+        print(f"Suma: {suma2}, Promedio: {promedio2:.2f}")
+        assert suma2 == sum(notas2)
+    else:
+        notas = [int(x) for x in input("Notas separadas por espacio: ").split()]
+        suma, promedio, partes = simular_mpc(notas)
+        print(f"Partes por servidor: {partes}")
+        print(f"Suma: {suma}, Promedio: {promedio:.2f}")

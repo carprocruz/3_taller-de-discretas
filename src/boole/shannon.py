@@ -52,18 +52,25 @@ def comparar_textos(texto_a, texto_b, nombre_a="texto A", nombre_b="texto B"):
 
 
 if __name__ == "__main__":
-    repetitivo = "AAAAAAAAAABAAAAAAAAAA"
-    variado = "el examen de matematicas discretas fue dificil pero justo"
+    import sys
 
-    comparar_textos(repetitivo, variado, "mensaje repetitivo", "mensaje variado")
-
-    print("\n--- Extension: codigo de Huffman ---")
-    import huffman
-
-    frecuencias = calcular_frecuencias(variado)
-    codigos = huffman.construir_codigo(frecuencias)
-    longitud_promedio = huffman.longitud_promedio(frecuencias, codigos)
-
-    print(f"Entropia del texto variado: {entropia_shannon(variado):.4f} bits/simbolo")
-    print(f"Longitud promedio del codigo de Huffman: {longitud_promedio:.4f} bits/simbolo")
-    print("(la longitud de Huffman siempre queda cerca de la entropia, nunca por debajo)")
+    if "--ejemplo" in sys.argv:
+        repetitivo = "AAAAAAAAAABAAAAAAAAAA"
+        variado = "el examen de matematicas discretas fue dificil pero justo"
+        comparar_textos(repetitivo, variado, "mensaje repetitivo", "mensaje variado")
+        print("\n--- Extension: codigo de Huffman ---")
+        import huffman
+        frecuencias = calcular_frecuencias(variado)
+        codigos = huffman.construir_codigo(frecuencias)
+        longitud_promedio = huffman.longitud_promedio(frecuencias, codigos)
+        print(f"Entropia del texto variado: {entropia_shannon(variado):.4f} bits/simbolo")
+        print(f"Longitud promedio del codigo de Huffman: {longitud_promedio:.4f} bits/simbolo")
+    else:
+        texto = input("Texto para calcular entropia: ")
+        h = entropia_shannon(texto)
+        print(f"Entropia: {h:.4f} bits/simbolo")
+        import huffman
+        frecuencias = calcular_frecuencias(texto)
+        codigos = huffman.construir_codigo(frecuencias)
+        lp = huffman.longitud_promedio(frecuencias, codigos)
+        print(f"Longitud promedio Huffman: {lp:.4f} bits/simbolo")
