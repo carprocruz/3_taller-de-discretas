@@ -4,6 +4,10 @@ Para cada punto respondo lo que pide el enunciado: qué problema resuelve,
 qué idea matemática hay detrás, cómo se corre, qué pruebas hice y qué
 limitaciones tiene.
 
+**Nota sobre la ejecución.** Todos los scripts tienen dos modos:
+- `python src/.../archivo.py` — modo interactivo, pide los datos al usuario
+- `python src/.../archivo.py --ejemplo` — muestra los ejemplos del enunciado
+
 ---
 
 ## 1. Cifrado César

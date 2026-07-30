@@ -43,15 +43,13 @@ implementado desde cero, sin librerías que resuelvan el problema por uno.
    ```
    pip install -r requirements.txt
    ```
-4. Cada ejercicio se puede correr directamente como script desde la raíz:
+4. Cada ejercicio se puede correr desde la raíz en dos modos:
+   - **Modo interactivo** (sin argumentos): te pide los datos por teclado
+   - **Modo ejemplo** (con `--ejemplo`): muestra los casos del enunciado
    ```
-   python src/cripto/cesar.py
-   python src/grafos/dijkstra.py
-   python src/boole/tablas_verdad.py
-   python src/cuantica/qubit_sim.py
+   python src/cripto/cesar.py           # modo interactivo
+   python src/cripto/cesar.py --ejemplo # ver ejemplos del taller
    ```
-   Cada script imprime en consola los casos de prueba obligatorios del
-   enunciado más algún caso adicional propio.
 5. Para correr todas las pruebas de una vez:
    ```
    python -m pytest tests/ -v
