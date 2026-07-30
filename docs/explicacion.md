@@ -20,7 +20,7 @@ negativo. La fuerza bruta funciona porque el espacio de llaves es
 diminuto: solo hay 26 desplazamientos posibles, así que probarlos todos
 no cuesta nada computacionalmente.
 
-**Cómo se ejecuta.** `python cesar.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python src/cripto/cesar.py` desde la raíz del repositorio.
 
 **Pruebas.** Cuatro pruebas con pytest: el ejemplo del pdf (HOLA UNAL,
 k=3), que cifrar+descifrar con distintos k regresa el texto original, que
@@ -58,7 +58,7 @@ operación hace falta un exponente d tal que e·d ≡ 1 (mod φ(n)). Ese
 inverso se calcula con el algoritmo de Euclides extendido, que en vez de
 solo dar el mcd también da los coeficientes de Bézout.
 
-**Cómo se ejecuta.** `python rsa_juguete.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python src/cripto/rsa_juguete.py` desde la raíz del repositorio.
 
 **Pruebas.** El caso obligatorio del enunciado (p=61, q=53, e=17), un
 segundo caso con primos distintos para no repetir el mismo ejemplo del
@@ -98,7 +98,7 @@ misma nota, se recupera exactamente x módulo M. Como la suma es lineal,
 sumar las partes que le tocan a cada servidor y después sumar los tres
 totales da la suma real de todas las notas.
 
-**Cómo se ejecuta.** `python mpc_promedio.py` desde `src/cripto/`.
+**Cómo se ejecuta.** `python src/cripto/mpc_promedio.py` desde la raíz del repositorio.
 
 **Pruebas.** El ejemplo del enunciado ([40, 35, 50, 25] → suma 150,
 promedio 37.5), que repartir y volver a sumar una nota da la nota
@@ -137,7 +137,7 @@ tendría que pasar por aristas adicionales, y sumar pesos positivos solo
 puede aumentar la distancia, nunca bajarla. Por eso el algoritmo puede
 "cerrar" un vértice apenas lo saca del heap.
 
-**Cómo se ejecuta.** `python dijkstra.py` desde `src/grafos/`.
+**Cómo se ejecuta.** `python src/grafos/dijkstra.py` desde la raíz del repositorio.
 
 **Pruebas.** Que el grafo cumple el tamaño mínimo pedido (8 vértices, 12
 aristas), que la distancia de un vértice a sí mismo es 0, que una ruta
@@ -169,9 +169,9 @@ distancia contra distancia para cada par origen-destino. Si en el grafo
 reducido ya no existe camino, Dijkstra devuelve infinito, y eso se
 traduce como "desconectado" en la tabla de salida.
 
-**Cómo se ejecuta.** `python cierre_estacion.py` desde `src/grafos/`
-(reutiliza el grafo y el Dijkstra del punto 4, por eso hace `from
-dijkstra import ...`).
+**Cómo se ejecuta.** `python src/grafos/cierre_estacion.py` desde la raíz
+del repositorio (reutiliza el grafo y el Dijkstra del punto 4, por eso hace
+`from dijkstra import ...`).
 
 **Pruebas.** Que quitar un vértice lo elimina también de las listas de
 adyacencia de los demás, que el grafo original no se modifica al hacer la
@@ -211,7 +211,7 @@ el color más pequeño que ninguno de sus vecinos ya tenga. Eso siempre da
 una asignación válida (nunca dos vecinos con el mismo color), aunque no
 necesariamente con el mínimo número de colores posible.
 
-**Cómo se ejecuta.** `python coloreo.py` desde `src/grafos/`.
+**Cómo se ejecuta.** `python src/grafos/coloreo.py` desde la raíz del repositorio.
 
 **Pruebas.** Que el grafo tiene al menos 10 vértices, que el coloreo
 resultante es válido (ningún vecino comparte color), que todos los
@@ -247,7 +247,7 @@ operación equivalente en Python: `and`, `or`, `not` y `!=` (para XOR entre
 booleanos). Una tabla de verdad es justo la especificación completa de lo
 que haría un circuito armado con esas compuertas.
 
-**Cómo se ejecuta.** `python tablas_verdad.py` desde `src/boole/`.
+**Cómo se ejecuta.** `python src/boole/tablas_verdad.py` desde la raíz del repositorio.
 
 **Pruebas.** Que cada tabla tiene 2^3 = 8 filas, dos pruebas puntuales
 sobre valores concretos de dos expresiones distintas, y una prueba de la
@@ -290,7 +290,7 @@ arma la expresión final. Al final se verifica generando la tabla de
 verdad completa de la expresión simplificada y comparándola contra la
 función original mintermino por mintermino.
 
-**Cómo se ejecuta.** `python simplificacion.py` desde `src/boole/`.
+**Cómo se ejecuta.** `python src/boole/simplificacion.py` desde la raíz del repositorio.
 
 **Pruebas.** El caso sugerido del enunciado (minterminos {1,3,5,7} en 3
 variables, que efectivamente se simplifica a `C`), que la expresión
@@ -329,7 +329,7 @@ máxima porque no hay forma de predecir el siguiente símbolo mejor que al
 azar. Por eso el mensaje repetitivo (casi puras "A") da una entropía
 mucho más baja que un párrafo con letras variadas.
 
-**Cómo se ejecuta.** `python shannon.py` desde `src/boole/` (usa
+**Cómo se ejecuta.** `python src/boole/shannon.py` desde la raíz del repositorio (usa
 `huffman.py` de la misma carpeta para la extensión opcional).
 
 **Pruebas.** Que un texto de un solo símbolo tiene entropía 0, que el
@@ -374,7 +374,7 @@ dos veces seguidas regresa al estado original (H es su propia inversa).
 La medición se simula generando un número aleatorio y comparándolo contra
 la probabilidad teórica de medir 0.
 
-**Cómo se ejecuta.** `python qubit_sim.py` desde `src/cuantica/`.
+**Cómo se ejecuta.** `python src/cuantica/qubit_sim.py` desde la raíz del repositorio.
 
 **Pruebas.** Los tres casos obligatorios del enunciado (X|0⟩=|1⟩, H|0⟩ da
 ~50%/50%, HH|0⟩=|0⟩) y una prueba de que las frecuencias simuladas en

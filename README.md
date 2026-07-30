@@ -43,14 +43,12 @@ implementado desde cero, sin librerías que resuelvan el problema por uno.
    ```
    pip install -r requirements.txt
    ```
-4. Cada ejercicio se puede correr directamente como script, desde la carpeta
-   donde está el archivo (porque algunos puntos importan a otros del mismo
-   bloque, como el punto 5 que reutiliza el grafo del punto 4):
+4. Cada ejercicio se puede correr directamente como script desde la raíz:
    ```
-   cd src/cripto && python cesar.py
-   cd src/grafos && python dijkstra.py
-   cd src/boole && python tablas_verdad.py
-   cd src/cuantica && python qubit_sim.py
+   python src/cripto/cesar.py
+   python src/grafos/dijkstra.py
+   python src/boole/tablas_verdad.py
+   python src/cuantica/qubit_sim.py
    ```
    Cada script imprime en consola los casos de prueba obligatorios del
    enunciado más algún caso adicional propio.
